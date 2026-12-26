@@ -1,0 +1,11 @@
+# Arquivos do repositório que não devem ser servidos no site
+.git
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+supabase
+README.md
+wrangler.jsonc
+package.json
+package-lock.json
