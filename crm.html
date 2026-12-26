@@ -152,6 +152,7 @@ function render(){
   $('#logoTopo').innerHTML = tela === 'beneficios' ? img(LOGO_STEURER, 'Steurer VR', 48) : img(LOGO_RACON, 'Racon', 48);
   if(tela === 'config') return void ($('#main').innerHTML = `<div class="box"><h3>Importar leads de planilha</h3>
     <p>Arquivo .xlsx, .xls ou .csv com as colunas nome e whatsapp. Sem produto na linha, o lead entra no seu primeiro produto.</p>
+    <p><label>Essa planilha é de: <select id="prodImp"><option value="">Ver a coluna produto de cada linha</option>${opts(PROD)}</select></label></p>
     <div class="bar">
     <button data-imp>Importar planilha</button>
     <a download="modelo-leads.csv" href="data:text/csv;charset=utf-8,%EF%BB%BFnome;whatsapp;email;empresa;cnpj;origem;produto%0AMaria Teste;42900000000;;;;indicacao;consorcio">Baixar modelo</a></div></div>`);
@@ -284,32 +285,36 @@ async function importar(arq){
   const csv = /\.csv$/i.test(arq.name);
   const wb = csv ? XLSX.read(await arq.text(), {type:'string', raw:true}) : XLSX.read(await arq.arrayBuffer());
   const linhas = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {defval:'', raw:false});
-  const jaTem = new Set(leads.map(l => fone(l.whatsapp)));
+  const escolhido = $('#prodImp')?.value;
+  const jaTem = new Map(leads.map(l => [fone(l.whatsapp), l]));
   const novos = new Map(); let pulados = 0;
   for(const linha of linhas){
     const col = Object.fromEntries(Object.entries(linha).map(([k,v]) => [limpa(k), String(v).trim()]));
     const d = Object.fromEntries(Object.entries(COLUNAS).map(([k,nomesCol]) => [k, col[nomesCol.find(n => col[n])] ?? '']));
     const num = fone(d.whatsapp);
-    if(!d.nome || num.length < 10 || num.length > 11 || jaTem.has(num)){ pulados++; continue; }
+    if(!d.nome || num.length < 10 || num.length > 11){ pulados++; continue; }
     const txt = limpa(d.produto), prods = [];
     if(/benef|vale|\brh\b/.test(txt)) prods.push('beneficios');
     if(/invest/.test(txt)) prods.push('investimentos');
     if(/seguro/.test(txt)) prods.push('seguros');
     if(/consor|imov|veic|carro|moto/.test(txt)) prods.push('consorcio');
     if(!prods.length) prods.push(PROD[tela] ? tela : Object.keys(PROD)[0]);
-    if(!prods.every(x => PROD[x])){ pulados++; continue; }
+    if(escolhido) prods.splice(0, prods.length, escolhido);
+    const atual = jaTem.get(num);
+    const faltam = prods.filter(x => !atual?.lead_produtos.some(c => c.produto === x));
+    if(!prods.every(x => PROD[x]) || !faltam.length){ pulados++; continue; }
     const o = limpa(d.origem);
-    const item = novos.get(num) ?? {prods:new Set(), lead:{nome:d.nome, whatsapp:num, email:d.email, empresa:d.empresa, cnpj:d.cnpj,
+    const item = novos.get(num) ?? {id:atual?.id, prods:new Set(), lead:{nome:d.nome, whatsapp:num, email:d.email, empresa:d.empresa, cnpj:d.cnpj,
       tipo_pessoa: d.empresa || d.cnpj ? 'pj' : 'pf',
       origem: !o ? 'whatsapp' : ['whatsapp','indicacao','instagram','site'].includes(o) ? o : 'outro'}};
-    prods.forEach(p => item.prods.add(p));
+    faltam.forEach(p => item.prods.add(p));
     novos.set(num, item);
   }
   if(!novos.size) return alert(`Nada para importar (${pulados} linhas ignoradas). Confira as colunas nome e whatsapp.`);
-  if(!confirm(`Importar ${novos.size} leads? ${pulados} linhas serão ignoradas (sem nome, número inválido ou já cadastrado).`)) return;
+  if(!confirm(`Importar ${novos.size} leads? ${pulados} linhas serão ignoradas (sem nome, número inválido, produto sem acesso ou já cadastrado nele).`)) return;
   try {
-    for(const {lead, prods} of novos.values()){
-      const l = await run(db.from('leads').insert(lead).select().single());
+    for(const {id, lead, prods} of novos.values()){
+      const l = id ? {id} : await run(db.from('leads').insert(lead).select().single());
       await run(db.from('lead_produtos').insert([...prods].map(produto => ({lead_id:l.id, produto}))));
     }
   } finally { await carregar(); }
