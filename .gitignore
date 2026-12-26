@@ -1,0 +1,27 @@
+# Segredos e ambiente
+.env
+.env.*
+!.env.example
+
+# Dados de clientes / planilhas / backups — nunca versionar
+*.xlsx
+*.xls
+*.csv
+*.dump
+*.sql.dump
+backups/
+exports/
+prints/
+*.zip
+
+# Variantes locais do CRM (sem login / rascunho) — nunca publicar
+crm.html
+crm-minimalista.html
+*-sem-login.html
+crm-local.html
+
+# Sistema / editor
+.DS_Store
+.vscode/
+.idea/
+node_modules/
