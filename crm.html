@@ -87,7 +87,7 @@ const opts = (o, sel, vazio) => (vazio ? `<option value="">${vazio}</option>` : 
 let db, eu, leads = [], equipe = [], tela = 'consorcio', f = {nome:'', status:'', cons:''};
 
 // true = sem login, dados só neste navegador. Mude pra false quando for ligar o Supabase.
-const SEM_LOGIN = true;
+const SEM_LOGIN = false;
 
 // Imita o Supabase usando localStorage (só as operações que o CRM usa)
 function bancoDemo(){
