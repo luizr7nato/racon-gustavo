@@ -2,220 +2,266 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#00102a">
 <title>Gustavo Steurer | Racon Consórcios</title>
-<meta name="claude:search" content="Página do Gustavo, representante de consórcios Racon em Ponta Grossa. Explica o consórcio de imóveis e veículos e monta um pedido de simulação para WhatsApp. Visual editorial minimalista.">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Entenda como funciona o consórcio de imóveis e veículos e solicite sua simulação ao Gustavo Steurer, representante Racon em Ponta Grossa (PR).">
+<link rel="canonical" href="https://gustavosteurer.pages.dev/">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://gustavosteurer.pages.dev/">
+<meta property="og:title" content="Gustavo Steurer | Racon Consórcios">
+<meta property="og:description" content="Sua casa ou seu carro, com planejamento. Entenda o consórcio e solicite sua simulação.">
+<meta property="og:image" content="https://gustavosteurer.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// antes de desenhar a página, para não piscar; sem escolha salva, segue o aparelho
+const temaSalvo = () => { try { return localStorage.getItem('tema'); } catch { return null; } };
+const sistema = matchMedia('(prefers-color-scheme: dark)');
+let escolha = temaSalvo(); // vale na página aberta mesmo se o navegador não deixar salvar
+const aplicarTema = () => { document.documentElement.dataset.tema = escolha ?? (sistema.matches ? 'escuro' : 'claro'); };
+aplicarTema();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#ffffff;--ink:#0a2f6b;--mut:#465f8a;--line:#bccbe3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#071a3b;--ink:#e8f0ff;--mut:#a3b6da;--line:#24406e}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#071a3b;--ink:#e8f0ff;--mut:#a3b6da;--line:#24406e}
-.art{display:block;width:100%;height:auto;margin-bottom:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;background:color-mix(in srgb,var(--ink) 8%,transparent)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Inter Tight',system-ui,sans-serif;padding:0 clamp(16px,3vw,40px)}
-a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
-h1,h2,h3{font-weight:400;margin:0}
-h1,.big{font-size:clamp(2.6rem,8.5vw,7.5rem);line-height:.98;letter-spacing:-.04em}
-h2{font-size:clamp(1.7rem,4vw,3rem);letter-spacing:-.025em;line-height:1.05}
-h3{font-size:1.2rem;margin-bottom:10px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:18px 0}
-.hero{min-height:70vh;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:48px 0}
-.links{display:flex;flex-wrap:wrap;gap:24px}
-section{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));border-top:1px solid var(--line);padding:32px 0 96px;align-items:start}
-.cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-p{margin:0 0 12px;max-width:36rem}.mut,li{color:var(--mut)}ul{list-style:none;margin:0;padding:0}
-.row,details{border-bottom:1px solid var(--line);padding:16px 0}.row:first-child,details:first-of-type{padding-top:0}
-summary{cursor:pointer;font-size:1.15rem}details p{margin-top:10px}
-label{display:block;color:var(--mut);margin-top:24px}
-input,select{width:100%;font:inherit;font-size:1.3rem;color:var(--ink);background:var(--bg);border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:8px 0}
-input[type=range]{accent-color:var(--ink);border:0}
-output{display:block}
-button{width:100%;margin-top:32px;padding:18px;font:inherit;background:var(--ink);color:var(--bg);border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut)}
+:root{color-scheme:light;--bg:#fff;--bg2:#f3f6fb;--br:#fff;--tx:#111a2b;--mut:#4d596c;--ln:#dfe5ee;--ln2:#8592a6;--pri:#1c57c9;--pri2:#1747a8;--prt:#1747a8;--sel:#eaf1fe;--al:#b42318;--az:#00102a;--azm:#b4c3dc;--sombra:0 12px 40px #111a2b14}
+:root[data-tema=escuro]{color-scheme:dark;--bg:#0f141d;--bg2:#141b27;--br:#1a212e;--tx:#e8edf5;--mut:#a9b4c6;--ln:#2a3445;--ln2:#6f7d94;--pri:#2f6be0;--pri2:#2459c4;--prt:#9dbfff;--sel:#1d3158;--al:#ff9d92;--sombra:none}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;font:17px/1.55 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{line-height:1.12;letter-spacing:-.025em;text-wrap:balance}h2{font-size:clamp(1.85rem,3.6vw,2.6rem);font-weight:700}h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+p{max-width:62ch;text-wrap:pretty}.mut{color:var(--mut)}
+a{color:inherit;text-underline-offset:4px}img{display:block;max-width:100%}
+::selection{background:#2f6be0;color:#fff}:focus-visible{outline:2px solid var(--pri);outline-offset:3px;border-radius:4px}.nav :focus-visible,.fim :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.w{width:min(1160px,100% - 48px);margin-inline:auto}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+button,input{font:inherit;color:inherit}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border:1px solid transparent;border-radius:10px;font-weight:600;text-decoration:none;cursor:pointer;background:var(--pri);color:#fff;transition:background .15s,border-color .15s}
+.bt:hover{background:var(--pri2)}.bt.cl{background:#fff;color:var(--az)}.bt.cl:hover{background:#dbe6fa}.bt.ln{background:transparent;color:#fff;border-color:#ffffff66}.bt.ln:hover{background:#ffffff1a;border-color:#fff}
 
-/* coluna estreita */
-body{max-width:680px;margin:0 auto;padding:0 20px}
-h1{font-size:clamp(2rem,7vw,3rem);letter-spacing:-.03em;line-height:1.05}
-h2{font-size:1.5rem}.big{font-size:clamp(2.4rem,10vw,3.6rem)}
-section{grid-template-columns:1fr;gap:20px;padding:40px 0}
-.hero{min-height:0;gap:20px;padding:56px 0 40px;justify-content:flex-start}
-.me{display:flex;gap:14px;align-items:center}
-.pic{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:1.6rem;flex:none}
-.links{gap:10px}.links a{padding:11px 20px;border:1px solid var(--ink);border-radius:99px;text-decoration:none}
-.links a:first-child,button{background:var(--ink);color:var(--bg)}button{border-radius:99px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--line);padding-top:20px}
-.stats b{display:block;font-size:1.7rem;font-weight:500}.stats span{color:var(--mut)}
-input[type=checkbox]{width:auto;margin-right:10px;accent-color:var(--ink)}
-.fab{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:14px 20px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none}
-footer{padding-bottom:90px}
-/* acabamento */
-:root{--soft:color-mix(in srgb,var(--ink) 6%,var(--bg))}
-body{line-height:1.55}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
-.menu{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-.menu a{flex:none;padding:6px 14px;border-radius:99px;background:var(--soft);text-decoration:none;font-size:.92rem}
-.menu a:hover,.links a:hover{outline:1px solid var(--ink)}
-.hero{border:0}section{padding:48px 0}
-#simulacao,#lance{background:var(--soft);border-radius:24px;border:0;padding:28px 22px;margin:16px 0}
-#simulacao input,#simulacao select,#lance input{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:1.05rem}
-#simulacao input[type=range]{background:none;border:0;padding:8px 0}
-#preparo label{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink)}
-#preparo input{margin:0;flex:none;width:18px;height:18px}
-#preparo label:has(:checked){background:var(--soft);border-color:var(--ink)}
-#produtos h3{margin-top:4px}.art{border-radius:16px}
-.fab{box-shadow:0 6px 20px color-mix(in srgb,var(--ink) 30%,transparent)}
-#lr{margin:24px 0 0;padding:18px 16px;border-radius:16px;background:var(--ink);color:var(--bg);font-size:clamp(2.2rem,10vw,3rem);line-height:1.1;text-align:center}
-#lr::before{content:"Seu lance seria de";display:block;margin-bottom:6px;font-size:.95rem;letter-spacing:0;opacity:.8}
-.photo{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;margin:.5rem 0 1rem;border-radius:20px}.logo{height:96px;width:auto;display:block;margin:1rem 0}
-#simulacao h2,#lance h2,#como h2{margin-bottom:12px}#lr{overflow-wrap:anywhere}
-.hint{margin:2px 0 4px;color:var(--mut);font-size:.95rem}
-.err{margin:6px 0 0}.err:empty,#msg:empty{display:none}
-#simulacao [aria-invalid=true]{border:2px solid var(--ink)}
-#msg{margin:16px 0 0}
-.row.links{padding-top:0}
-input::placeholder{color:var(--mut);opacity:1}
-@media(max-width:480px){.menu{gap:4px;justify-content:space-between}.menu a{padding:9px 8px;font-size:clamp(.78rem,3.6vw,.9rem)}}
-.fab{transition:opacity .2s ease-out,visibility .2s}.fab.off{opacity:0;visibility:hidden}
-@media(prefers-reduced-motion:reduce){.fab{transition:none}}
-/* computador */
-@media(min-width:900px){
-body{max-width:1200px;padding:0 40px}
-h2{font-size:2.25rem;line-height:1.1}h3{font-size:1.3rem}
-.menu{gap:12px}.menu a{padding:9px 18px;font-size:1rem}
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"me me" "titulo texto" "titulo links";grid-template-rows:auto 1fr auto;gap:24px 64px;padding:64px 0 88px}
-.hero .me{grid-area:me;margin-bottom:16px}.hero h1{grid-area:titulo;font-size:clamp(3.5rem,6vw,5rem);line-height:1;text-wrap:balance}
-.hero>p{grid-area:texto;align-self:end;margin:0;font-size:1.2rem}.hero .links{grid-area:links}
-section{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px;padding:80px 0}
-section>:first-child{position:sticky;top:96px}
-#produtos{grid-template-columns:1fr;gap:32px}#produtos>:first-child{position:static}#produtos .cols{gap:32px}
-#produtos ul{display:flex;gap:20px}
-#preparo>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}#preparo label{margin:0}
-#simulacao,#lance{padding:56px;margin:24px 0}#f>label:first-of-type{margin-top:16px}#f .big{line-height:1}
-#lance>div:last-child{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;grid-auto-flow:column;column-gap:24px}
-#lance>div:last-child label{margin-top:0;grid-row:1}#lance>div:last-child input{grid-row:2}
-#lr{grid-column:1/-1;grid-row:3;max-width:none}
-#racon>div{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}#racon .row:nth-child(2){padding-top:0}
-.fab{display:none}footer{padding:32px 0}
+/* topo */
+.nav{position:sticky;top:0;z-index:10;background:var(--az);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.nav .w{display:flex;align-items:center;gap:6px;height:76px}.nav .logo{margin-right:auto}.nav .logo img{height:58px;width:auto}
+.nav nav{display:flex;gap:4px}.nav nav a{padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:500;font-size:1rem;color:#d5dff0}.nav nav a:hover{background:#ffffff14;color:#fff}
+.nav .bt{min-height:44px;padding:8px 18px;font-size:1rem;margin-left:8px}.ic{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer}.ic:hover{background:#ffffff14}.so-cel{display:none}
+
+/* abertura */
+.hero{background:#e6eefb}[data-tema=escuro] .hero{background:var(--az)}
+[data-tema=claro] .hero .bt.cl{background:var(--pri);color:#fff}[data-tema=claro] .hero .bt.cl:hover{background:var(--pri2)}[data-tema=claro] .hero .bt.ln{color:var(--tx);border-color:var(--ln2)}[data-tema=claro] .hero .bt.ln:hover{background:#fff;border-color:var(--pri)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center;padding:56px 0 88px}
+h1{font-size:clamp(2.55rem,5.3vw,4.3rem);font-weight:700;line-height:1.03;letter-spacing:-.035em}
+.hero .txt>p{color:var(--mut);font-size:1.2rem;margin-top:22px;max-width:44ch}.acs{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .quem{margin-top:36px!important;font-size:1rem!important}.quem b{color:var(--tx);font-weight:600}
+.bens{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bem{position:relative;display:block;height:clamp(340px,38vw,470px);border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;background:#0b2147}.bem:last-child{margin-top:40px;margin-bottom:-40px}
+.bem img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.16,1,.3,1)}.bem:hover img{transform:scale(1.04)}
+.bem span{position:absolute;inset:auto 0 0;padding:72px 18px 18px;background:linear-gradient(#00102a00,#00102ae6 60%);display:block;font-size:1rem;line-height:1.35}.bem b{display:flex;justify-content:space-between;align-items:center;font-size:1.35rem;margin-bottom:3px}
+
+section{padding:104px 0}.cab{display:grid;gap:14px;margin-bottom:48px}.cab p{font-size:1.12rem}
+.faixa{background:var(--bg2)}
+
+/* como funciona */
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;counter-reset:p}.passos li{counter-increment:p;position:relative;padding-top:66px}
+.passos li::before{content:counter(p);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:#fff;font-weight:700;font-size:1.1rem}
+.passos li:not(:last-child)::after{content:"";position:absolute;top:21px;left:58px;right:-26px;height:2px;background:var(--ln)}
+.passos p{margin-top:10px;color:var(--mut)}
+.termos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px;padding-top:32px;border-top:1px solid var(--ln)}.termos dt{font-weight:700}.termos dd{color:var(--mut);margin-top:4px}
+
+/* simulação e lance */
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:72px;align-items:start}.duas .cab{margin-bottom:32px}
+.vale h3{font-size:1.05rem;margin-bottom:14px}.vale li{display:flex;gap:12px;padding:7px 0;color:var(--mut)}.vale svg{color:var(--prt);margin-top:2px}
+.box{background:var(--br);border:1px solid var(--ln);border-radius:16px;padding:32px;box-shadow:var(--sombra)}
+form{display:grid;gap:24px}.rot,legend{font-weight:600;font-size:1rem;padding:0}.dica{color:var(--mut);font-size:.95rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.seg label{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:1px solid var(--ln2);border-radius:10px;font-weight:600;cursor:pointer}.seg label:hover{border-color:var(--pri)}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}.seg label:has(:checked){border-color:var(--pri);background:var(--sel);color:var(--prt);box-shadow:inset 0 0 0 1px var(--pri)}.seg label:has(:focus-visible){outline:2px solid var(--pri);outline-offset:3px}
+.cred{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}output{font-size:1.9rem;font-weight:700;letter-spacing:-.02em}
+input[type=range]{width:100%;height:32px;margin:6px 0 0;accent-color:var(--pri);cursor:pointer}
+[data-tema=escuro] input[type=range]{appearance:none;background:none}[data-tema=escuro] input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--ln2)}[data-tema=escuro] input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:var(--prt)}[data-tema=escuro] input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--ln2)}[data-tema=escuro] input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--prt)}
+.cp{width:100%;min-height:52px;margin-top:8px;padding:10px 14px;border:1px solid var(--ln2);border-radius:10px;background:var(--br)}.cp::placeholder{color:var(--mut)}.cp:focus{outline:2px solid var(--pri);outline-offset:-1px}.cp[aria-invalid=true]{border-color:var(--al);box-shadow:inset 0 0 0 1px var(--al)}
+.err{color:var(--al);font-size:.95rem;margin-top:6px;font-weight:500}.err:empty,#msg:empty{display:none}form .bt{width:100%}
+.lance{margin-top:104px;padding-top:88px;border-top:1px solid var(--ln)}.conta{display:grid;gap:24px}.res{padding-top:22px;border-top:1px solid var(--ln)}.res b{display:block;font-size:clamp(2rem,5vw,2.7rem);letter-spacing:-.03em;line-height:1.15;overflow-wrap:anywhere}
+
+/* dúvidas e racon */
+details{border-bottom:1px solid var(--ln)}details:first-of-type{border-top:1px solid var(--ln)}summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:600;font-size:1.12rem;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:hover{color:var(--prt)}summary svg{transition:transform .2s;color:var(--mut)}[open]>summary svg{transform:rotate(180deg)}details p{padding:0 40px 22px 0;color:var(--mut)}
+.racon{border-top:1px solid var(--ln)}.racon .placa{display:inline-block;background:#fff;border-radius:12px}[data-tema=escuro] .racon .placa{padding:14px 18px}.racon .placa img{height:60px;width:118px;object-fit:cover;object-position:50% 0}
+.fatos{display:grid;grid-template-columns:1fr 1fr;gap:36px 40px}.fatos p{color:var(--mut);margin-top:6px}.fatos a{color:var(--prt);font-weight:600}
+
+/* contato */
+.fim{background:var(--az);color:#fff;padding:96px 0 0}.fim .duas{align-items:center;grid-template-columns:1.15fr 1fr}.fim h2{font-size:clamp(2.1rem,4.6vw,3.3rem)}.fim .duas p{color:var(--azm);font-size:1.15rem;margin-top:16px}
+.fim ul{display:grid;gap:4px;margin-top:28px}.fim li a{display:inline-flex;gap:12px;align-items:center;min-height:44px;color:#d5dff0}.fim li a:hover{color:#fff}.fim .duas>img{width:min(340px,100%);height:auto;justify-self:end}
+footer{margin-top:80px;padding:24px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid #ffffff26;color:var(--azm);font-size:.95rem}footer p{max-width:none}
+.fab{display:none}
+
+@media(max-width:900px){
+html{scroll-padding-top:76px}
+.nav .w{height:66px}.nav .logo img{height:50px}.nav nav{position:absolute;top:100%;left:0;right:0;background:var(--az);border-top:1px solid #ffffff26;padding:8px 20px 20px;display:none;box-shadow:0 20px 30px #0006}.nav.aberto nav{display:grid}.nav nav a{padding:13px 4px;font-size:1.1rem}.nav .bt{display:none}.so-cel{display:grid}
+.hero .w{grid-template-columns:minmax(0,1fr);gap:36px;padding:32px 0 48px}.hero .txt>p{font-size:1.1rem;margin-top:16px}.acs{margin-top:24px}.hero .quem{margin-top:24px!important}.bem{height:clamp(210px,58vw,400px)}.bem:last-child{margin:0}.bem span{padding:60px 14px 14px;font-size:.95rem}.bem b{font-size:1.2rem}
+section{padding:68px 0}.cab{margin-bottom:32px}.duas{grid-template-columns:minmax(0,1fr)!important;gap:36px}
+.passos,.termos{grid-template-columns:minmax(0,1fr);gap:0}.passos li{padding:0 0 32px 64px}.passos li:last-child{padding-bottom:0}.passos li:not(:last-child)::after{top:52px;bottom:8px;left:21px;right:auto;width:2px;height:auto}.passos h3{padding-top:9px}.termos{gap:22px;margin-top:40px}
+.lance{margin-top:68px;padding-top:60px}.fim{padding-top:68px}.fim .duas>img{display:none}footer{margin-top:52px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.fab{display:grid;grid-template-columns:auto 1fr;gap:10px;position:fixed;z-index:8;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--br);border-top:1px solid var(--ln);transition:transform .25s cubic-bezier(.16,1,.3,1),visibility .25s}.fab.off{transform:translateY(100%);visibility:hidden}
+.fab .bt{min-height:50px;padding:10px 16px;font-size:1rem;white-space:nowrap}.fab .wpp{background:transparent;color:var(--tx);border-color:var(--ln2)}
 }
+@media(max-width:600px){
+.hero .w{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:26px 0 36px}.hero .txt{display:contents}
+h1{font-size:clamp(2.1rem,10.4vw,2.7rem)}.hero .txt>p{font-size:1.06rem;margin-top:12px}
+.bens{order:1;margin-top:22px;gap:10px}.bem{height:clamp(180px,50vw,230px);border-radius:14px}.bem span{padding:48px 12px 12px;font-size:.88rem;line-height:1.3}.bem b{font-size:1.12rem}
+.acs{order:2;margin-top:18px}.hero .acs .ln{display:none}.hero .quem{order:3;margin-top:20px!important}
+section{padding:56px 0}.cab{gap:10px;margin-bottom:26px}.cab p{font-size:1.05rem}
+#simulacao>div:first-child{display:contents}#simulacao{gap:0}#simulacao .cab{margin-bottom:22px}#simulacao .vale{order:3;margin-top:32px}
+.box{margin-inline:-6px}.lance{margin-top:52px;padding-top:48px;gap:24px}.fim{padding-top:56px}.fim .acs .bt{flex:1 1 100%}summary{min-height:60px;padding:16px 0;font-size:1.06rem}details p{padding-right:0}
+}
+@media(hover:none){.bem:hover img{transform:none}.bt:active,.bem:active,.seg label:active,.ic:active{opacity:.8}}
+@media(max-width:480px){.w{width:calc(100% - 36px)}.acs .bt{flex:1 1 100%}.box{padding:22px 18px}.fatos{grid-template-columns:1fr;gap:26px}output{font-size:1.7rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><span>Gustavo Steurer, Racon Consórcios</span><span>Ponta Grossa <time id="hora"></time></span><a href="#contato">Contato</a></header>
-<img class="logo" src="logo-steurer.png" alt="Steurer">
-<nav class="menu" aria-label="Seções"><a href="#como">Como funciona</a><a href="#simulacao">Simulação</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+<header class="nav" id="topo"><div class="w">
+  <a class="logo" href="#topo" aria-label="Steurer, início"><img src="logo-steurer.webp" width="400" height="266" alt="Steurer"></a>
+  <nav id="menu" aria-label="Principal"><a href="#como">Como funciona</a><a href="#lance">Lance</a><a href="#duvidas">Dúvidas</a><a href="#racon">Racon</a><a href="#contato">Contato</a></nav>
+  <button class="ic" id="tema" type="button"></button>
+  <button class="ic so-cel" id="abre" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="bt cl" href="#simulacao">Solicitar simulação</a>
+</div></header>
 <main>
-<div class="hero">
-<div class="me"><div class="pic" aria-hidden="true">G</div><div><strong>Gustavo Steurer</strong><br><span class="mut">Representante oficial exclusivo Racon</span></div></div>
-<h1>Sua casa ou seu carro, com planejamento.</h1>
-<p class="mut">Explico como o consórcio funciona e ajudo você a escolher o plano antes de decidir.</p>
-<div class="links"><a href="#simulacao">Pedir simulação</a><a href="#como">Como funciona</a></div>
-</div>
-<section id="como">
-<div><h2>Como funciona</h2><p class="mut">Um grupo de pessoas paga parcelas todo mês. Esse dinheiro forma o crédito que os participantes recebem, em momentos diferentes, para comprar o bem.</p></div>
-<div>
-<div class="row"><h3>Entre em um grupo</h3><p class="mut">Escolha o prazo e o crédito, que é o valor para comprar o bem. As regras ficam no contrato.</p></div>
-<div class="row"><h3>Pague as parcelas</h3><p class="mut">Sem juros, mas com outros custos previstos e taxa de administração, cobrada por quem cuida do grupo.</p></div>
-<div class="row"><h3>Seja contemplado</h3><p class="mut">Ser contemplado é ganhar o direito de usar o crédito. Acontece por sorteio ou lance, sem data garantida. O crédito passa por análise antes da compra.</p><p class="mut">Lance é um valor que você oferece para tentar ser contemplado antes.</p></div>
-</div>
-</section>
-<section id="produtos">
-<h2>O que você pode planejar</h2>
-<div class="cols">
-<div><img class="photo" src="casa.jpg" alt="Casa azul com jardim"><h3>Imóvel</h3><ul><li>Casa</li><li>Apartamento</li><li>Terreno</li></ul></div>
-<div><img class="photo" src="carro.jpg" alt="Carro azul de frente"><h3>Veículo</h3><ul><li>Carro</li><li>Moto</li><li>Novo ou usado</li></ul></div>
-</div>
-</section>
-<section id="preparo">
-<h2>Antes de falar com o Gustavo</h2>
-<div>
-<label><input type="checkbox"> Sei qual bem quero</label>
-<label><input type="checkbox"> Sei quanto cabe no meu mês</label>
-<label><input type="checkbox"> Pensei se tenho valor para lance</label>
-<label><input type="checkbox"> Sei que não há data garantida de contemplação</label>
-</div>
-</section>
-<section id="simulacao">
-<div><h2>Peça sua simulação</h2><p class="mut">O Gustavo calcula a parcela e explica as opções.</p></div>
-<form id="f" novalidate>
-<output class="big" id="out" for="val"></output>
-<label for="val">Valor do crédito</label><p class="hint" id="valh">Quanto custa, mais ou menos, o que você quer comprar.</p><input type="range" id="val" aria-describedby="valh" min="30000" max="1000000" step="5000" value="200000">
-<label for="bem">O que você quer?</label><select id="bem"><option>Imóvel</option><option>Veículo</option></select>
-<label for="parc">Quanto pode pagar por mês? (R$, opcional)</label><input id="parc" inputmode="decimal" maxlength="14" placeholder="Ex.: 1.500" aria-describedby="parce"><p class="err" id="parce" role="alert"></p>
-<label for="nome">Seu nome</label><input id="nome" required maxlength="80" autocomplete="name" aria-describedby="nomee"><p class="err" id="nomee" role="alert"></p>
-<button>Enviar pelo WhatsApp</button>
-<p id="msg" role="status"></p>
-</form>
-</section>
-<section id="lance">
-<div><h2>Calculadora de lance</h2><p class="mut">Lance é um valor que você oferece para tentar ser contemplado antes. Veja quanto um percentual representa em reais. É só uma conta: lance não garante contemplação, e as regras dependem do grupo.</p></div>
-<div>
-<label for="lc">Valor do crédito (R$)</label><input id="lc" type="number" min="0" value="200000">
-<label for="lp">Lance (% do crédito)</label><input id="lp" type="number" min="0" max="100" value="20">
-<p class="big" id="lr" role="status"></p>
-</div>
-</section>
-<section id="duvidas">
-<h2>Perguntas comuns</h2>
-<div>
-<details><summary>É a mesma coisa que financiamento?</summary><p class="mut">Não. No financiamento há juros e o bem sai na hora. No consórcio há taxa de administração e você aguarda a contemplação.</p></details>
-<details><summary>Posso dar lance?</summary><p class="mut">Sim, seguindo as regras do seu grupo.</p></details>
-<details><summary>E se eu atrasar uma parcela?</summary><p class="mut">Fale com o Gustavo antes. Cada grupo tem regras próprias.</p></details>
-<details><summary>Tem promoção?</summary><p class="mut">Pergunte ao Gustavo sobre o Grande Prêmio, o regulamento e o prazo.</p></details>
-</div>
-</section>
-<section id="racon">
-<h2>Sobre a Racon</h2>
-<div>
-<div class="row"><h3>Desde 1987</h3><p class="mut">Nasceu como marca da Randon Consórcios, em Caxias do Sul (RS).</p></div>
-<div class="row"><h3>Imóveis desde 1993</h3><p class="mut">O consórcio imobiliário entrou no portfólio nesse ano.</p></div>
-<div class="row"><h3>Grupo Randoncorp</h3><p class="mut">A Racon é a administradora de consórcios do grupo e atua em todo o Brasil.</p></div>
-<div class="row"><h3>Central de Relacionamento</h3><p><a href="tel:08007414646">0800 741 4646</a></p></div>
-</div>
-</section>
-<section id="contato">
-<h2>Fale com o Gustavo</h2>
-<div>
-<div class="row links"><a href="https://wa.me/554299892888?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20cons%C3%B3rcio." target="_blank" rel="noopener">Chamar no WhatsApp: (42) 9989-2888</a></div>
-<div class="row"><a href="https://instagram.com/racon.steurer" target="_blank" rel="noopener">@racon.steurer</a></div>
-<div class="row"><a href="https://instagram.com/racon.consorcios" target="_blank" rel="noopener">@racon.consorcios</a></div>
-</div>
-</section>
+<div class="hero"><div class="w">
+  <div class="txt">
+    <h1>Sua casa ou seu carro, com planejamento.</h1>
+    <p>Explico como o consórcio funciona e ajudo você a escolher o plano antes de decidir.</p>
+    <div class="acs" id="acs"><a class="bt cl" href="#simulacao">Solicitar simulação</a><a class="bt ln" href="#como">Como funciona</a></div>
+    <p class="quem"><b>Gustavo Steurer</b><br>Representante oficial exclusivo Racon<br>Ponta Grossa, PR</p>
+  </div>
+  <div class="bens">
+    <a class="bem" href="#simulacao" data-bem="Imóvel"><img src="casa.webp" alt="Casa azul com jardim" style="object-position:22% 50%" fetchpriority="high"><span><b>Imóvel <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>Casa, apartamento ou terreno</span></a>
+    <a class="bem" href="#simulacao" data-bem="Veículo"><img src="carro.webp" alt="Carro azul de frente" style="object-position:56% 50%"><span><b>Veículo <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>Carro ou moto, novo ou usado</span></a>
+  </div>
+</div></div>
+
+<section id="como"><div class="w">
+  <div class="cab"><h2>Como funciona</h2><p class="mut">Um grupo de pessoas paga parcelas todo mês. Esse dinheiro forma o crédito que os participantes recebem, em momentos diferentes, para comprar o bem.</p></div>
+  <ol class="passos">
+    <li><h3>Entre em um grupo</h3><p>Escolha o prazo e o crédito, que é o valor para comprar o bem. As regras ficam no contrato.</p></li>
+    <li><h3>Pague as parcelas</h3><p>Sem juros, mas com outros custos previstos e taxa de administração, cobrada por quem cuida do grupo.</p></li>
+    <li><h3>Seja contemplado</h3><p>É ganhar o direito de usar o crédito, sem data garantida. O crédito passa por análise antes da compra.</p></li>
+  </ol>
+  <dl class="termos"><div><dt>Por sorteio</dt><dd>Uma das formas de ser contemplado no grupo.</dd></div><div><dt>Por lance</dt><dd>Você oferece um valor para tentar ser contemplado antes. <a href="#lance">Calcular um lance</a></dd></div></dl>
+</div></section>
+
+<section class="faixa" id="simular-area"><div class="w">
+  <div class="duas" id="simulacao">
+    <div><div class="cab"><h2>Solicite sua simulação</h2><p class="mut">O Gustavo calcula a parcela e explica as opções pelo WhatsApp.</p></div>
+      <div class="vale"><h3>Vale pensar antes</h3><ul id="vale"><li>Qual bem você quer</li><li>Quanto cabe no seu mês</li><li>Se você tem um valor para lance</li><li>Que não há data garantida de contemplação</li></ul></div></div>
+    <form class="box" id="f" novalidate>
+      <fieldset><legend>O que você quer?</legend><div class="seg"><label><input type="radio" name="bem" value="Imóvel" checked>Imóvel</label><label><input type="radio" name="bem" value="Veículo">Veículo</label></div></fieldset>
+      <div><div class="cred"><label class="rot" for="val">Valor do crédito</label><output id="out" for="val"></output></div><p class="dica" id="valh">Quanto custa, mais ou menos, o que você quer comprar.</p><input type="range" id="val" min="30000" max="1000000" step="5000" value="200000" aria-describedby="valh"></div>
+      <div><label class="rot" for="parc">Quanto pode pagar por mês? <span class="dica">(R$, opcional)</span></label><input class="cp" id="parc" inputmode="decimal" maxlength="14" placeholder="Ex.: 1.500" aria-describedby="parce"><p class="err" id="parce" role="alert"></p></div>
+      <div><label class="rot" for="nome">Seu nome</label><input class="cp" id="nome" required maxlength="80" autocomplete="name" aria-describedby="nomee"><p class="err" id="nomee" role="alert"></p></div>
+      <div><button class="bt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</button><p id="msg" role="status" style="margin-top:16px"></p></div>
+    </form>
+  </div>
+  <div class="duas lance" id="lance">
+    <div><h2>Calculadora de lance</h2><p class="mut" style="margin-top:14px">Lance é um valor que você oferece para tentar ser contemplado antes. Veja quanto um percentual representa em reais.</p><p class="mut" style="margin-top:12px">É só uma conta: lance não garante contemplação, e as regras dependem do grupo.</p></div>
+    <div class="box conta">
+      <div><label class="rot" for="lc">Valor do crédito <span class="dica">(R$)</span></label><input class="cp" id="lc" inputmode="decimal" maxlength="14"></div>
+      <div><div class="cred"><label class="rot" for="lp">Lance</label><output id="lpo" for="lp" style="font-size:1.25rem"></output></div><input type="range" id="lp" min="0" max="100" value="20"></div>
+      <p class="res" role="status"><span class="mut">Seu lance seria de</span><b id="lr"></b></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="duvidas"><div class="w duas">
+  <h2>Perguntas comuns</h2>
+  <div id="faq">
+    <details><summary>É a mesma coisa que financiamento?</summary><p>Não. No financiamento há juros e o bem sai na hora. No consórcio há taxa de administração e você aguarda a contemplação.</p></details>
+    <details><summary>Posso dar lance?</summary><p>Sim, seguindo as regras do seu grupo.</p></details>
+    <details><summary>E se eu atrasar uma parcela?</summary><p>Fale com o Gustavo antes. Cada grupo tem regras próprias.</p></details>
+    <details><summary>Tem promoção?</summary><p>Pergunte ao Gustavo sobre o Grande Prêmio, o regulamento e o prazo.</p></details>
+  </div>
+</div></section>
+
+<section class="racon" id="racon"><div class="w duas">
+  <div><h2>Sobre a Racon</h2><div style="margin-top:28px"><span class="placa"><img src="logo-racon.png" alt="Racon Consórcios" loading="lazy"></span></div></div>
+  <div class="fatos">
+    <div><h3>Desde 1987</h3><p>Nasceu como marca da Randon Consórcios, em Caxias do Sul (RS).</p></div>
+    <div><h3>Imóveis desde 1993</h3><p>O consórcio imobiliário entrou no portfólio nesse ano.</p></div>
+    <div><h3>Grupo Randoncorp</h3><p>A Racon é a administradora de consórcios do grupo e atua em todo o Brasil.</p></div>
+    <div><h3>Central de Relacionamento</h3><p><a href="tel:08007414646">0800 741 4646</a></p></div>
+  </div>
+</div></section>
 </main>
-<a class="fab" href="#simulacao">Pedir simulação</a>
-<footer>Página de representante, não é o site oficial da Racon. Leia o contrato antes de contratar.</footer>
+
+<div class="fim" id="contato"><div class="w">
+  <div class="duas"><div><h2>Fale com o Gustavo</h2><p>Tire suas dúvidas antes de decidir.</p>
+    <div class="acs"><a class="bt cl" href="https://wa.me/554299892888?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20cons%C3%B3rcio." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>WhatsApp (42) 9989-2888</a></div>
+    <ul><li><a href="https://instagram.com/racon.steurer" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg>@racon.steurer</a></li><li><a href="https://instagram.com/racon.consorcios" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg>@racon.consorcios</a></li></ul></div>
+    <img src="logo-steurer.webp" width="400" height="266" alt="" loading="lazy"></div>
+  <footer><p>Página de representante, não é o site oficial da Racon. Leia o contrato antes de contratar.</p></footer>
+</div></div>
+<div class="fab off"><a class="bt wpp" href="https://wa.me/554299892888?text=Ol%C3%A1%2C%20Gustavo!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20cons%C3%B3rcio." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a><a class="bt" href="#simulacao">Solicitar simulação</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M20.5 11.8a8.500 8.500 0 0 1-12.600 7.500L3.500 20.500l1.200-4.300A8.500 8.500 0 1 1 20.500 11.800Z"/><path d="M9 8.500c-.6 2.800 3.400 6.900 6.300 6.500l.7-1.700-2-1-.9.900c-1-.4-1.900-1.300-2.300-2.300l.9-.9-1-2L9 8.500Z"/></symbol><symbol id="ig" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></symbol></svg>
 <script>
 const WHATSAPP="554299892888"; // número do Gustavo com DDI e DDD
 const $=id=>document.getElementById(id);
 const brl=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
-const show=()=>$("out").textContent=brl($("val").value);
-$("val").oninput=show;show();
-const tick=()=>$("hora").textContent=new Date().toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"});
-tick();setInterval(tick,30000);
+const svg=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 // "1.500,50" e "1500.50" viram 1500; sem número válido, devolve 0
 const reais=v=>+v.trim().replace(/[.,]\d{1,2}$/,"").replace(/\D/g,"");
+
+const botaoTema=()=>{const e=document.documentElement.dataset.tema==="escuro",t=e?"Modo claro":"Modo escuro";
+$("tema").innerHTML=svg(e?'<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>':'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/>');
+$("tema").setAttribute("aria-label",t);$("tema").title=t};
+$("tema").onclick=()=>{escolha=document.documentElement.dataset.tema==="escuro"?"claro":"escuro";try{localStorage.setItem("tema",escolha)}catch{}aplicarTema();botaoTema()};
+sistema.addEventListener("change",()=>{aplicarTema();botaoTema()});botaoTema();
+
+const menu=a=>{$("topo").classList.toggle("aberto",a);$("abre").setAttribute("aria-expanded",a);$("abre").setAttribute("aria-label",a?"Fechar menu":"Abrir menu")};
+$("abre").onclick=()=>menu(!$("topo").classList.contains("aberto"));
+$("menu").onclick=e=>e.target.closest("a")&&menu(false);
+document.addEventListener("click",e=>!e.target.closest("#topo")&&menu(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("topo").classList.contains("aberto")){menu(false);$("abre").focus()}});
+
+document.querySelectorAll("#vale li").forEach(l=>l.insertAdjacentHTML("afterbegin",svg('<path d="m5 12.500 4.500 4.500L19 7.500"/>')));
+document.querySelectorAll("#faq summary").forEach(s=>s.insertAdjacentHTML("beforeend",svg('<path d="m6 9 6 6 6-6"/>')));
+
+// o crédito da simulação alimenta a calculadora até a pessoa digitar outro valor
+let mexeu=false,lcProprio=false;
+const lance=()=>{$("lpo").textContent=$("lp").value+"%";$("lr").textContent=brl(reais($("lc").value)*$("lp").value/100)};
+const show=()=>{$("out").textContent=brl($("val").value);if(!lcProprio)$("lc").value=Number($("val").value).toLocaleString("pt-BR");lance()};
+$("val").oninput=()=>{mexeu=true;show()};
+$("lp").oninput=lance;$("lc").oninput=()=>{lcProprio=true;lance()};
+$("lc").onchange=()=>{const n=reais($("lc").value);if(n)$("lc").value=n.toLocaleString("pt-BR");else{lcProprio=false;show()}};
+const bem=()=>$("f").elements.bem.value;
+const trocaBem=()=>{if(!mexeu)$("val").value=bem()==="Imóvel"?200000:80000;show()};
+$("f").elements.bem.forEach(r=>r.onchange=trocaBem);
+document.querySelectorAll("[data-bem]").forEach(a=>a.addEventListener("click",()=>{$("f").elements.bem.value=a.dataset.bem;trocaBem()}));
+show();
+
 const erro=(id,texto)=>{$(id+"e").textContent=texto;texto?$(id).setAttribute("aria-invalid","true"):$(id).removeAttribute("aria-invalid");return !texto};
 const okParc=()=>{const v=$("parc").value.trim(),n=reais(v);if(n)$("parc").value=n.toLocaleString("pt-BR");
 return erro("parc",v&&!n?"Digite um valor em reais, como 1.500, ou deixe em branco.":"")};
 const okNome=()=>erro("nome",$("nome").value.trim()?"":"Digite seu nome para o Gustavo saber quem está chamando.");
-$("parc").onchange=okParc;
+// ao sair do campo só formata: mostrar ou tirar o aviso aqui moveria o botão no meio do clique
+$("parc").onchange=()=>{const n=reais($("parc").value);if(n)$("parc").value=n.toLocaleString("pt-BR")};
+$("parc").oninput=()=>{const v=$("parc").value.trim();if(!v||reais(v))erro("parc","")};
 $("nome").oninput=()=>{if($("nome").value.trim())erro("nome","")};
 $("f").onsubmit=e=>{e.preventDefault();
 const p=okParc(),n=okNome();
 if(!p||!n){$("msg").textContent="";$(p?"nome":"parc").focus();return}
-const t=`Olá, Gustavo! Sou ${$("nome").value.trim()}. Quero simular um consórcio de ${$("bem").value.toLowerCase()} com crédito de ${brl($("val").value)}${$("parc").value.trim()?` e parcela de até R$ ${$("parc").value}`:""}.`;
+const t=`Olá, Gustavo! Sou ${$("nome").value.trim()}. Quero simular um consórcio de ${bem().toLowerCase()} com crédito de ${brl($("val").value)}${$("parc").value.trim()?` e parcela de até R$ ${$("parc").value}`:""}.`;
 const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Abrir a conversa";
 $("msg").replaceChildren("Falta só enviar a mensagem no WhatsApp. Se ele não abriu: ",a,".");
 window.open(url,"_blank","noopener")};
-// o botão fixo some onde já existe um botão de contato
+
+// no celular, o botão fixo some onde já existe um botão de contato
 const vis=new Set(),fab=document.querySelector(".fab");
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));fab.classList.toggle("off",vis.size>0)});
-[document.querySelector(".hero .links"),$("simulacao"),$("contato")].forEach(x=>io.observe(x))}
-const lance=()=>$("lr").textContent=brl(Math.max(0,+$("lc").value)*Math.min(100,Math.max(0,+$("lp").value))/100);
-$("lc").oninput=$("lp").oninput=lance;lance();
+[$("acs"),$("f"),$("contato")].forEach(x=>io.observe(x))}else fab.classList.remove("off");
 </script>
 </body>
 </html>
