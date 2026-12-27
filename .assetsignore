@@ -9,3 +9,8 @@ README.md
 wrangler.jsonc
 package.json
 package-lock.json
+
+# Contexto de design (não faz parte do site)
+PRODUCT.md
+DESIGN.md
+.impeccable
