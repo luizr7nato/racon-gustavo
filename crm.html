@@ -41,6 +41,12 @@ body:has(#login:not([hidden])){background:radial-gradient(circle at 70% 0,#05245
 #login.box{background:transparent;border:0;color:#fff}
 #logoLogin img{height:auto!important;width:100%;max-width:280px}
 #login input{color:var(--tx)}#login .p{background:#fff;color:#00102a}#login .late{color:#ffb4ab}
+/* celular: colunas empilhadas; se houver leads, esconde as vazias */
+@media(max-width:700px){
+.kan{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);overflow-x:visible}
+.col{min-height:0}
+.kan:has(.card) .col:not(:has(.card)){display:none}
+}
 </style>
 </head>
 <body>
