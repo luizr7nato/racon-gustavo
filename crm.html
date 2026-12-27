@@ -83,6 +83,8 @@ main{padding:28px 32px 48px;min-width:0}
 .tar p{overflow-wrap:anywhere}.tar .lk{font-size:16px}.acs{display:flex;gap:8px;justify-content:flex-end}
 
 /* quadro */
+.sub{display:flex;gap:26px;border-bottom:1px solid var(--ln);margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+.sub button{flex:none;border:0;background:none;padding:10px 0 11px;margin-bottom:-1px;border-bottom:2px solid transparent;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap}.sub button:hover{color:var(--tx)}.sub [aria-pressed=true]{color:var(--prt);border-color:var(--pri)}.sub button:focus-visible{outline-offset:-2px}.sub span{font-weight:500;margin-left:5px;color:var(--mut)}
 .etapas{display:none}
 .kan{display:flex;gap:12px;align-items:stretch;overflow-x:auto;padding-bottom:12px;min-height:calc(100dvh - 230px)}
 .col{flex:1 1 0;min-width:216px;background:var(--col);border-radius:12px;padding:12px 8px 8px;transition:background .15s}.col.alvo{background:var(--alvo);outline:2px dashed var(--pri);outline-offset:-2px}
@@ -126,6 +128,7 @@ main{padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(24px + var(--na
 .cab{margin-bottom:16px;flex-wrap:nowrap;align-items:flex-start}.cab>div:first-child{min-width:0}
 .filtros>*,.filtros .busca{flex:1 1 calc(50% - 5px);max-width:none;min-width:0}.filtros .busca{flex-basis:100%}
 .tar{padding:15px 16px;gap:8px 12px}.tar .oq{grid-column:1/-1;grid-row:auto}.tar .pz{grid-column:1/-1;text-align:left}.tar .acs{grid-column:1/-1;grid-row:auto;justify-content:stretch}.acs .bt:not(.ic){flex:1}
+.sub{margin:0 -16px 16px;padding:0 16px;gap:22px}.sub button{min-height:46px}
 .etapas{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px;scrollbar-width:none}.etapas button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--ln2);border-radius:22px;background:var(--br);font-weight:600;font-size:15px;color:var(--mut)}.etapas [aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
 .kan{display:block;min-height:0;overflow:visible}.col{display:none;background:none;padding:0}.col.sel{display:block}.col>h2,.col>button{display:none}
 .card{padding:15px;margin-bottom:10px}.card .lk{font-size:17px}.card .wa{width:46px;height:46px;margin:-11px -11px -11px 0}.card select{min-height:44px;font-size:16px}
@@ -213,7 +216,7 @@ const vazio = (tit, txt, bt = '') => `<div class="box vazio"><h2>${tit}</h2><p>$
 const NOVO = `<button class="bt p" data-novo>${ic('add')}<span>Novo lead</span></button>`;
 
 let db, eu, leads = [], equipe = [], tela = '';
-const f = {busca:'', prod:'', cons:'', etapa:'', dias:'90', pprod:'', abertas:new Set()};
+const f = {busca:'', prod:'', hprod:'', cons:'', etapa:'', dias:'90', pprod:'', abertas:new Set()};
 
 let tTimer;
 function aviso(msg, erro){
@@ -239,7 +242,7 @@ else {
 
 function telaLogin(msg = ''){
   eu = null; leads = []; equipe = []; tela = '';
-  Object.assign(f, {busca:'', prod:'', cons:'', etapa:''});
+  Object.assign(f, {busca:'', prod:'', hprod:'', cons:'', etapa:''});
   $$('dialog[open]').forEach(d => d.close());
   $('#main').innerHTML = $('#dlg').innerHTML = '';
   $('#app').hidden = true; $('#login').hidden = false; $('#erro').textContent = msg;
@@ -374,7 +377,7 @@ function mais(){
 
 function hoje(){
   const g = agenda();
-  const filtra = l => l.filter(c => doConsultor(c.l) && (!f.prod || c.produto === f.prod));
+  const filtra = l => l.filter(c => doConsultor(c.l) && (!f.hprod || c.produto === f.hprod));
   const linha = (c, quando, tarde) => `<div class="tar"><div><button class="lk" data-abrir="${c.l.id}">${esc(nomeLead(c.l))}</button>
       <p class="mut sm">${esc(PROD[c.produto])} · ${ST[c.status]}${eu.papel === 'gestor' ? ' · ' + esc(nomes()[c.l.consultor_id] ?? 'Sem consultor') : ''}</p></div>
     <p class="oq">${c.proxima_acao ? esc(c.proxima_acao) : '<span class="mut">Sem próxima ação</span>'}</p><p class="pz ${tarde?'late':''}">${quando}</p>
@@ -383,7 +386,7 @@ function hoje(){
   const [a, h, n, p] = [g.atrasadas, g.hoje, g.novos, g.parados].map(filtra), total = a.length + h.length + n.length + p.length;
   const dia = new Date().toLocaleDateString('pt-BR',{weekday:'long', day:'numeric', month:'long'});
   $('#main').innerHTML = cab('Hoje', dia[0].toUpperCase() + dia.slice(1), NOVO) +
-    (eu.papel === 'gestor' || Object.keys(PROD).length > 1 ? `<div class="filtros">${selCons()}${selProd('fp', f.prod)}</div>` : '') + `<div class="hoje">${
+    (eu.papel === 'gestor' || Object.keys(PROD).length > 1 ? `<div class="filtros">${selCons()}${selProd('fp', f.hprod)}</div>` : '') + `<div class="hoje">${
     grupo('Atrasadas', a, prazo, true) + grupo('Para hoje', h, prazo) +
     grupo('Novos, sem próxima ação', n, c => `Há ${pl(diasParado(c),'dia','dias')}`.replace('Há 0 dias','Chegou hoje')) +
     grupo('Parados há mais de 3 dias', p, c => `Há ${pl(diasParado(c),'dia','dias')}`, true) ||
@@ -393,23 +396,25 @@ function hoje(){
 }
 function filtrosComuns(){
   if($('#fc')) $('#fc').onchange = e => { f.cons = e.target.value; render(); };
-  if($('#fp')) $('#fp').onchange = e => { f.prod = e.target.value; render(); };
+  if($('#fp')) $('#fp').onchange = e => { f.hprod = e.target.value; render(); };
 }
 
 function telaLeads(){
   $('#main').innerHTML = cab('Leads', pl(leads.length,'lead cadastrado','leads cadastrados'), NOVO) +
-    `<div class="filtros"><div class="busca">${ic('busca')}<input id="fn" type="search" aria-label="Buscar lead" placeholder="Nome, empresa ou telefone" value="${esc(f.busca)}"></div>${selProd('fp', f.prod)}${selCons()}</div>
+    (Object.keys(PROD).length > 1 ? '<div class="sub" id="sub" role="group" aria-label="Produto"></div>' : '') +
+    `<div class="filtros"><div class="busca">${ic('busca')}<input id="fn" type="search" aria-label="Buscar lead" placeholder="Nome, empresa ou telefone" value="${esc(f.busca)}"></div>${selCons()}</div>
     <div class="etapas" id="etapas" role="group" aria-label="Etapa"></div><div class="kan" id="kan"></div>`;
   $('#fn').oninput = e => { f.busca = e.target.value; kanban(); };
   filtrosComuns(); kanban();
 }
 function kanban(){
-  const lista = cards().filter(c => (!f.prod || c.produto === f.prod) && busca(c.l) && doConsultor(c.l));
+  const todos = cards().filter(c => busca(c.l) && doConsultor(c.l)), lista = todos.filter(c => !f.prod || c.produto === f.prod);
+  if($('#sub')) $('#sub').innerHTML = [['','Todos'], ...Object.entries(PROD)].map(([k,v]) => `<button data-sub="${k}" aria-pressed="${k===f.prod}">${esc(v)}<span>${todos.filter(c => !k || c.produto === k).length}</span></button>`).join('');
   const por = Object.fromEntries(Object.keys(ST).map(k => [k, lista.filter(c => c.status === k)]));
   const sel = f.etapa && (por[f.etapa].length || !lista.length) ? f.etapa : Object.keys(ST).find(k => por[k].length) ?? 'novo';
   $('#etapas').innerHTML = Object.entries(ST).map(([k,v]) => `<button data-etapa="${k}" aria-pressed="${k===sel}">${v} ${por[k].length}</button>`).join('');
   if(!lista.length){
-    $('#kan').innerHTML = `<div style="flex:1">${leads.length ? vazio('Nenhum lead encontrado', 'Mude a busca ou os filtros para ver outros leads.', '<button class="bt" data-limpar>Limpar filtros</button>')
+    $('#kan').innerHTML = `<div style="flex:1">${leads.length ? vazio('Nenhum lead encontrado', 'Escolha outro produto ou mude a busca para ver outros leads.', '<button class="bt" data-limpar>Limpar filtros</button>')
       : vazio('Nenhum lead ainda', 'Cadastre o primeiro ou traga todos de uma planilha.', `${NOVO}<a class="bt" href="#importar">Importar planilha</a>`)}</div>`;
     return;
   }
@@ -459,6 +464,7 @@ document.addEventListener('click', e => {
   else if(d.feito) concluir(d.feito, b);
   else if('imp' in d) escolherPlanilha();
   else if('sair' in d) sair();
+  else if('sub' in d){ f.prod = d.sub; f.etapa = ''; kanban(); const s = $('#sub [aria-pressed=true]'); s.focus({preventScroll:true}); s.scrollIntoView({block:'nearest', inline:'center'}); }
   else if(d.etapa){ f.etapa = d.etapa; kanban(); }
   else if(d.dobrar){ f.abertas.has(d.dobrar) ? f.abertas.delete(d.dobrar) : f.abertas.add(d.dobrar); kanban(); }
   else if('limpar' in d){ Object.assign(f, {busca:'', prod:'', cons:''}); render(); }
