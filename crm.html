@@ -143,7 +143,7 @@ $('#sair').onclick = () => db && sair();
 
 async function carregar(){
   PROD = Object.fromEntries((await run(db.from('produtos').select('*').order('ordem'))).map(x => [x.id, x.nome]));
-  if(!PROD[tela] && !(eu.papel === 'gestor' && ['dash','time'].includes(tela)) && tela !== 'config') tela = Object.keys(PROD)[0] ?? 'config';
+  if(!PROD[tela] && !(eu.papel === 'gestor' && ['dash','carteira','time'].includes(tela)) && tela !== 'config') tela = Object.keys(PROD)[0] ?? 'config';
   leads = await run(db.from('leads').select('*, lead_produtos(*)').order('criado_em',{ascending:false}));
   equipe = eu.papel === 'gestor' ? await run(db.from('profiles').select('*').order('nome')) : [eu];
   render();
@@ -153,7 +153,7 @@ const cards = () => leads.flatMap(l => l.lead_produtos.map(c => ({...c, l})));
 const parado = c => !['fechado','perdido'].includes(c.status) && Date.now() - new Date(c.movido_em) > 3*864e5;
 
 function render(){
-  const abas = {...PROD, ...(eu.papel === 'gestor' ? {dash:'Painel', time:'Funcionários'} : {}), config:'⚙️ Configurações'};
+  const abas = {...PROD, ...(eu.papel === 'gestor' ? {dash:'Painel', carteira:'Carteira', time:'Funcionários'} : {}), config:'⚙️ Configurações'};
   $('#nav').innerHTML = Object.entries(abas).map(([k,v]) => `<button data-t="${k}" class="${k===tela?'on':''}">${v}</button>`).join(' ');
   $('#logoTopo').innerHTML = tela === 'beneficios' ? img(LOGO_STEURER, 'Steurer VR', 48) : img(LOGO_RACON, 'Racon', 48);
   if(tela === 'config') return void ($('#main').innerHTML = `<div class="box"><h3>Importar leads de planilha</h3>
@@ -163,6 +163,7 @@ function render(){
     <button data-imp>Importar planilha</button>
     <a download="modelo-leads.csv" href="data:text/csv;charset=utf-8,%EF%BB%BFnome;whatsapp;email;empresa;cnpj;origem;produto%0AMaria Teste;42900000000;;;;indicacao;consorcio">Baixar modelo</a></div></div>`);
   if(tela === 'dash') return painel();
+  if(tela === 'carteira') return carteira();
   if(tela === 'time') return time();
   $('#main').innerHTML = `<div class="bar">
     <button class="p" data-novo>Novo lead</button>
@@ -338,6 +339,28 @@ function painel(){
       return [v, ok, t.length, t.length ? Math.round(ok/t.length*100) + '%' : 'sem dados'];
     })) +
     tabela('Parados há mais de 3 dias', ['Lead','Produto','Consultor'], todos.filter(parado).map(c => [c.l.nome, PROD[c.produto], nomes()[c.l.consultor_id] ?? 'Sem consultor']));
+}
+
+// clientes e cotas do schema privado; o banco só responde ao gestor
+async function carteira(){
+  $('#main').innerHTML = '<p>Carregando a carteira…</p>';
+  let lista;
+  try { lista = await run(db.rpc('carteira_listar')); }
+  catch { if(eu && tela === 'carteira') $('#main').innerHTML = '<p class="late">Não consegui carregar a carteira.</p>'; return; }
+  if(!eu || tela !== 'carteira') return;
+  const falta = c => [!c.doc_final && !/CPF/i.test(c.obs ?? '') && 'Falta CPF/CNPJ', c.obs, !c.cotas.length && 'Faltam os dados da cota'].filter(Boolean);
+  const linha = q => `<p><b>${q.bem === 'imovel' ? 'Imóvel' : 'Veículo'} · ${brl(q.valor)}</b>
+    <small>Grupo ${esc(q.grupo ?? 'não informado')} · ${q.qtd} ${q.qtd > 1 ? 'cotas' : 'cota'} · ${brl(q.valor / q.qtd)} por cota</small>
+    ${q.numeros ? `<small>Nº ${esc(q.numeros)}</small>` : `<small class="late">${esc(q.obs ?? 'Número da cota faltando')}</small>`}</p>`;
+  const cotas = lista.flatMap(c => c.cotas), pend = lista.filter(c => falta(c).length || c.cotas.some(q => !q.numeros));
+  const nome = (a, b) => a.nome.localeCompare(b.nome, 'pt-BR');
+  $('#main').innerHTML = `<div class="box"><h3>Carteira de clientes</h3>
+      <p><b>${brl(cotas.reduce((s, q) => s + Number(q.valor), 0))}</b> em ${cotas.reduce((s, q) => s + q.qtd, 0)} cotas</p>
+      <small>${lista.length} clientes, ${pend.length} com pendência. Clientes sem dados de cota não entram no total.</small></div>
+    <div class="grid">${[...lista].sort(nome).map(c => `<div class="box"><b>${esc(c.nome)}</b>
+      <small>${c.tipo === 'pj' ? 'Empresa' : c.tipo === 'pf' ? 'Pessoa' : 'Tipo não informado'}${c.doc_final ? ` · ${c.tipo === 'pj' ? 'CNPJ' : 'CPF'} final ${esc(c.doc_final)}` : ''}</small>
+      ${c.cotas.map(linha).join('')}
+      ${falta(c).map(t => `<small class="late">${esc(t)}</small>`).join('')}</div>`).join('')}</div>`;
 }
 
 let filtroProd = '';
